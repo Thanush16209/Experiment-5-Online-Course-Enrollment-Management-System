@@ -1,43 +1,135 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Course Enrollment System</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Accessible online course enrollment management system">
+
+    <title>Online Course Enrollment System</title>
+
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
-    <div class="container">
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header>
         <h1>Online Course Enrollment System</h1>
-        <div class="filters">
-            <div>
-                <label>Department:</label>
-                <select id="department">
-                    <option value="All">All Departments</option>
-                    <option value="CSE">CSE</option>
-                    <option value="IT">IT</option>
-                    <option value="ECE">ECE</option>
-                </select>
+        <p>Manage and view student course enrollment records.</p>
+    </header>
+
+    <main id="main-content">
+
+        <section aria-labelledby="filter-heading">
+
+            <h2 id="filter-heading">Filter Enrollment Records</h2>
+
+            <div class="filters">
+
+                <div>
+                    <label for="department">Select Department</label>
+
+                    <select id="department">
+                        <option value="All">All Departments</option>
+                        <option value="CSE">CSE</option>
+                        <option value="IT">IT</option>
+                        <option value="ECE">ECE</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="course">Select Course</label>
+
+                    <select id="course">
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="React JS">React JS</option>
+                        <option value="Python">Python</option>
+                    </select>
+                </div>
+
             </div>
-            <div>
-                <label>Course:</label>
-                <select id="course">
-                    <option value="JavaScript">JavaScript</option>
-                    <option value="React JS">React JS</option>
-                    <option value="Python">Python</option>
-                </select>
+
+        </section>
+
+        <section aria-labelledby="records-heading">
+
+            <h2 id="records-heading">Student Enrollment Records</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <caption>
+                        Student course enrollment details
+                    </caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Student Name</th>
+                            <th scope="col">Roll Number</th>
+                            <th scope="col">Course</th>
+                            <th scope="col">Department</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentRecords">
+                    </tbody>
+
+                </table>
+
             </div>
-        </div>
-        <h2>Student Records</h2>
-        <div id="studentRecords"></div>
-        <h2>Course Enrollment Details</h2>
-        <p id="courseStudents"></p>
-        <div class="statistics">
-            <h2>Enrollment Statistics</h2>
-            <p>Total Students: <span id="totalStudents">0</span></p>
-            <p>Enrolled Students: <span id="totalEnrolled">0</span></p>
-            <p>Pending Students: <span id="totalPending">0</span></p>
-        </div>
-    </div>
-    <script src="script.js"></script>
+
+            <p id="emptyMessage" hidden>
+                No student records found.
+            </p>
+
+        </section>
+
+        <section aria-labelledby="course-heading">
+
+            <h2 id="course-heading">Course Enrollment Details</h2>
+
+            <p id="courseStudents" aria-live="polite">
+                Select a course to view student names.
+            </p>
+
+        </section>
+
+        <section aria-labelledby="statistics-heading">
+
+            <h2 id="statistics-heading">Enrollment Statistics</h2>
+
+            <div class="statistics" aria-live="polite"
+                 aria-atomic="true">
+
+                <p>Total Students:
+                    <strong id="totalStudents">0</strong>
+                </p>
+
+                <p>Enrolled Students:
+                    <strong id="totalEnrolled">0</strong>
+                </p>
+
+                <p>Pending Students:
+                    <strong id="totalPending">0</strong>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Online Course Enrollment Management System</p>
+    </footer>
+
 </body>
 </html>
