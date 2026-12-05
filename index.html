@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Enrollment System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Online Course Enrollment System</h1>
+        <div class="filters">
+            <div>
+                <label>Department:</label>
+                <select id="department">
+                    <option value="All">All Departments</option>
+                    <option value="CSE">CSE</option>
+                    <option value="IT">IT</option>
+                    <option value="ECE">ECE</option>
+                </select>
+            </div>
+            <div>
+                <label>Course:</label>
+                <select id="course">
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="React JS">React JS</option>
+                    <option value="Python">Python</option>
+                </select>
+            </div>
+        </div>
+        <h2>Student Records</h2>
+        <div id="studentRecords"></div>
+        <h2>Course Enrollment Details</h2>
+        <p id="courseStudents"></p>
+        <div class="statistics">
+            <h2>Enrollment Statistics</h2>
+            <p>Total Students: <span id="totalStudents">0</span></p>
+            <p>Enrolled Students: <span id="totalEnrolled">0</span></p>
+            <p>Pending Students: <span id="totalPending">0</span></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
